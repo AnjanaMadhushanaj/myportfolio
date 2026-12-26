@@ -10,6 +10,24 @@ on:
       - main
 
 jobs:
+  validate-portfolio:
+    name: Project sync tests and redesign lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Lint redesigned portfolio
+        run: npx eslint src/components/portfolio src/lib/github.ts src/lib/project-utils.ts src/app/page.tsx src/app/layout.tsx src/app/projects scripts/snapshot-github.mjs tests
+
   build-and-test:
     name: Docker Build Test
     runs-on: ubuntu-latest

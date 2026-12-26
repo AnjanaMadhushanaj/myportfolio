@@ -1,0 +1,43 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowUpRight, Github, Star, GitFork, Calendar } from 'lucide-react';
+import { getRepositories, getReadme } from '@/lib/github';
+import { projectCategory, projectTitle, readmeImage, safeWebUrl } from '@/lib/project-utils';
+import PortfolioNav from '@/components/portfolio/PortfolioNav';
+import { PortfolioFooter } from '@/components/portfolio/PortfolioSections';
+import ProjectReadme from '@/components/portfolio/ProjectReadme';
+import ProjectImage from '@/components/portfolio/ProjectImage';
+import '../../portfolio.css';
+
+export const revalidate = 3600;
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const { repos } = await getRepositories();
+  const repo = repos.find(repo => repo.name === slug);
+  return repo ? { title: projectTitle(repo.name), description: repo.description || `Explore ${projectTitle(repo.name)} by Anjana Madhushan.` } : { title: 'Project not found' };
+}
+
+export default async function ProjectDetail({ params }: Props) {
+  const { slug } = await params;
+  const { repos, fallback } = await getRepositories();
+  const repo = repos.find(repo => repo.name === slug);
+  if (!repo) notFound();
+  const readme = await getReadme(repo.name);
+  const preview = readmeImage(readme, repo) || `https://opengraph.githubassets.com/1/AnjanaMadhushanaj/${repo.name}`;
+  const live = safeWebUrl(repo.homepage);
+  return <div className="portfolio"><PortfolioNav /><main id="content" className="portfolio-section project-detail">
+    <Link href="/#projects" className="back-link"><ArrowLeft size={15} /> Back to projects</Link>
+    <div className="section-label"><span>{projectCategory(repo).toUpperCase()} / PROJECT DETAILS</span><span className="section-line" /></div>
+    <h1 className="detail-title">{projectTitle(repo.name)}<span className="accent">.</span></h1>
+    {repo.description && <p className="detail-description">{repo.description}</p>}
+    <div className="detail-actions"><a className="button-primary" href={repo.html_url} target="_blank" rel="noopener noreferrer"><Github size={16} /> View source <ArrowUpRight size={15} /></a>{live && <a className="button-secondary" href={live} target="_blank" rel="noopener noreferrer">Visit project <ArrowUpRight size={15} /></a>}</div>
+    <div className="detail-facts">{repo.language && <span>{repo.language}</span>}<span><Star size={13} />{repo.stargazers_count} stars</span><span><GitFork size={13} />{repo.forks_count} forks</span><span><Calendar size={13} />Updated {new Date(repo.pushed_at).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' })}</span>{fallback && <span>Saved repository data</span>}</div>
+    {repo.topics.length > 0 && <div className="project-topics" style={{ marginTop: 20 }}>{repo.topics.map(topic => <span key={topic}>{topic}</span>)}</div>}
+    <div className="detail-cover"><ProjectImage src={preview} title={projectTitle(repo.name)} language={repo.language} /></div>
+    {readme ? <><h2>Inside the project<span className="accent">.</span></h2><ProjectReadme content={readme} repo={repo} /><p className="readme-source">Documentation from the project README. <a href={`${repo.html_url}#readme`} target="_blank" rel="noopener noreferrer">View original documentation ↗</a></p></> : <div className="readme"><h2>Explore the source</h2><p>This repository does not have a published README yet. Browse the source code and repository activity on GitHub.</p></div>}
+  </main><PortfolioFooter /></div>;
+}

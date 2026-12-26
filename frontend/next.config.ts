@@ -26,7 +26,7 @@ const securityHeaders = [
       // Fonts: Google Fonts
       "font-src 'self' https://fonts.gstatic.com",
       // Images: self + data URIs + CDN sources used in the app
-      "img-src 'self' data: blob: https://cdn.jsdelivr.net https://cdn.simpleicons.org https://images.unsplash.com https://drive.google.com https://lh3.googleusercontent.com https://firebasestorage.googleapis.com",
+      "img-src 'self' data: blob: https://cdn.jsdelivr.net https://cdn.simpleicons.org https://images.unsplash.com https://drive.google.com https://lh3.googleusercontent.com https://firebasestorage.googleapis.com https://raw.githubusercontent.com https://github.com https://user-images.githubusercontent.com https://opengraph.githubassets.com https://images.credly.com",
       // Connections: self + Firebase + EmailJS API + Resend (via server-side API route, not direct)
       "connect-src 'self' https://*.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.emailjs.com wss://*.firebaseio.com",
       // Frames: none (no iframes)
