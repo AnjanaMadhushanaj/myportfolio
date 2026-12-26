@@ -1,0 +1,207 @@
+{
+  "deviconCommit": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+  "lobeIconsCommit": "c71762f85b4eb965f369de91a1063cd5cebbd623",
+  "assets": [
+    {
+      "id": "amazonwebservices",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/amazonwebservices/amazonwebservices-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "githubactions",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/githubactions/githubactions-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "docker",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/docker/docker-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "linux",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/linux/linux-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "azure",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/azure/azure-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "terraform",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/terraform/terraform-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "git",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/git/git-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "bash",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/bash/bash-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "apachekafka",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/apachekafka/apachekafka-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "grafana",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/grafana/grafana-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "python",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/python/python-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "scikitlearn",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/scikitlearn/scikitlearn-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "numpy",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/numpy/numpy-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "pandas",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/pandas/pandas-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "matplotlib",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/matplotlib/matplotlib-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "streamlit",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/streamlit/streamlit-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "opencv",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/opencv/opencv-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "react",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/react/react-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "nextjs",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nextjs/nextjs-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "nodejs",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nodejs/nodejs-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "mysql",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/mysql/mysql-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "mongodb",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/mongodb/mongodb-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "php",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/php/php-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "javascript",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/javascript/javascript-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "typescript",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typescript/typescript-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "html5",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/html5/html5-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "css3",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/css3/css3-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "tailwindcss",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/tailwindcss/tailwindcss-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "bootstrap",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/bootstrap/bootstrap-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "java",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/java/java-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "kotlin",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/kotlin/kotlin-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "c",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/c/c-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "cplusplus",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/cplusplus/cplusplus-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "csharp",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/csharp/csharp-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "postman",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/postman/postman-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "figma",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/figma/figma-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "github",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/github/github-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "vercel",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/vercel/vercel-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "crewai",
+      "url": "https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/crewai-color.svg",
+      "source": "Lobe Icons"
+    },
+    {
+      "id": "groq",
+      "url": "https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/groq.svg",
+      "source": "Lobe Icons",
+      "color": "#F55036"
+    }
+  ]
+}

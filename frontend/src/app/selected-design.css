@@ -208,6 +208,8 @@
 .selected-design .screenshot-unavailable { display:grid; place-items:center; min-height:150px; padding:25px; color:var(--muted); font-size:.9rem; }
 .selected-design .detail-accent { color:var(--accent); }
 .selected-design .skillset img { object-fit:contain; }
+.selected-design .skillset .skill-icon-light { background:#f5f5f7; }
+.selected-design .skillset .skill-wordmark { display:block; padding:4px; font:600 10px/1.2 Inter,Arial,sans-serif; letter-spacing:-.03em; text-align:center; overflow-wrap:anywhere; }
 .selected-design .credentials i img { width:40px; height:40px; object-fit:contain; }
 .selected-design .selected-detail { padding-top:150px; }
 .selected-design .selected-detail h1 { font-size:clamp(2.8rem,5.5vw,6rem); overflow-wrap:anywhere; }

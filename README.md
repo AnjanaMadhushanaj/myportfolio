@@ -56,3 +56,7 @@ The previous production code is preserved at commit `38e8a55ad4efa9b83e7da4a083e
 For an immediate production rollback, use the previous successful production deployment's Rollback action in the Vercel dashboard. Also revert the merged redesign PR on GitHub to keep `main` consistent with production. Use GitHub's **Revert** action on the merged PR; review and merge the generated revert PR. The backup branch remains available for comparison or a separate recovery branch. Do not force-push or reset `main`.
 
 No database migration is required. Existing Firestore data is retained. Changing traffic back to the earlier deployment does not undo edits made to Firestore.
+
+## Skill badges
+
+The six skill categories contain 44 distinct tools/languages. Logos are served from local SVG files under frontend/public/skills, with pinned upstream revisions, source URLs and licenses. The icon manifest is frontend/src/data/skill-icons.json. AWS uses the current Devicon amazonwebservices-original.svg asset; no icon URL is constructed from a guessed filename. SHAP, XGBoost, ChromaDB and OCR use readable full-name badges. Additional technologies come from the existing public profile and portfolio project stacks.

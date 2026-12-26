@@ -4,20 +4,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { linkedinUrl, resumeUrl } from './SelectedHero';
+import skillIcons from '@/data/skill-icons.json';
 
 type Skill = [name: string, icon: string, color: string];
 const areas: { label: string; copy: string; skills: Skill[]; related: [string, string][] }[] = [
-  { label: 'DevOps & Cloud', copy: 'I automate builds and tests, package services in containers and deploy applications to the cloud.', skills: [['Docker', 'docker', '#2496ed'], ['GitHub Actions', 'githubactions', '#2088ff'], ['Linux', 'linux', '#fcc624'], ['AWS', 'amazonwebservices', '#ff9900'], ['Terraform', 'terraform', '#844fba'], ['Git', 'git', '#f05032']], related: [['WorkZone', 'WorkZone'], ['docker-devops-practice', 'Docker CI pipeline']] },
-  { label: 'ML & MLOps', copy: 'I work on model evaluation and serving. In CardioTrust I compare feature rankings to see when two models give different reasons for a prediction.', skills: [['Python', 'python', '#3776ab'], ['scikit-learn', 'scikitlearn', '#f7931e'], ['SHAP', 'SH', '#ff0051'], ['XGBoost', 'XG', '#2f87b8'], ['pandas', 'pandas', '#b7a3f5'], ['Streamlit', 'streamlit', '#ff4b4b']], related: [['Heart-Disease-XAI-Research', 'CardioTrust'], ['fyp-prediction-app', 'Risk prediction dashboard']] },
-  { label: 'AI Engineering', copy: 'I connect document extraction, retrieval and agent workflows to build multilingual applications.', skills: [['Python', 'python', '#3776ab'], ['CrewAI', 'Cr', '#ff5a50'], ['ChromaDB', 'Ch', '#ffcf00'], ['OCR', 'Oc', '#b8a2ff'], ['Groq', 'Gq', '#f55036'], ['Streamlit', 'streamlit', '#ff4b4b']], related: [['Heart_Agent_App', 'Lab report interpreter'], ['Resilient-Disaster-Management', 'Edge flood monitoring']] },
-  { label: 'Web & Data', copy: 'I build interfaces and APIs and connect them to databases. In Converter, each service gets its own data store.', skills: [['React', 'react', '#61dafb'], ['Next.js', 'nextjs', '#ffffff'], ['Node.js', 'nodejs', '#5fa04e'], ['MySQL', 'mysql', '#4479a1'], ['MongoDB', 'mongodb', '#47a248'], ['PHP', 'php', '#777bb4']], related: [['converter', 'Converter microservices'], ['wichy-plantation', 'Wichy Plantation']] },
+  { label: 'DevOps & Cloud', copy: 'I automate builds and tests, package services in containers and deploy applications to the cloud.', skills: [['Docker', 'docker', '#2496ed'], ['GitHub Actions', 'githubactions', '#2088ff'], ['Linux', 'linux', '#fcc624'], ['AWS', 'amazonwebservices', '#ff9900'], ['Terraform', 'terraform', '#844fba'], ['Git', 'git', '#f05032'], ['Azure', 'azure', '#0078d4'], ['Bash', 'bash', '#4eaa25'], ['Apache Kafka', 'apachekafka', '#ffffff'], ['Grafana', 'grafana', '#f46800']], related: [['WorkZone', 'WorkZone'], ['docker-devops-practice', 'Docker CI pipeline']] },
+  { label: 'ML & MLOps', copy: 'I work on model evaluation and serving. In CardioTrust I compare feature rankings to see when two models give different reasons for a prediction.', skills: [['Python', 'python', '#3776ab'], ['scikit-learn', 'scikitlearn', '#f7931e'], ['SHAP', 'shap', '#ff0051'], ['XGBoost', 'xgboost', '#2f87b8'], ['pandas', 'pandas', '#b7a3f5'], ['Streamlit', 'streamlit', '#ff4b4b'], ['NumPy', 'numpy', '#4dabcf'], ['Matplotlib', 'matplotlib', '#65a9de']], related: [['Heart-Disease-XAI-Research', 'CardioTrust'], ['fyp-prediction-app', 'Risk prediction dashboard']] },
+  { label: 'AI Engineering', copy: 'I connect document extraction, retrieval and agent workflows to build multilingual applications.', skills: [['Python', 'python', '#3776ab'], ['CrewAI', 'crewai', '#ff5a50'], ['ChromaDB', 'chromadb', '#ffcf00'], ['OCR', 'ocr', '#b8a2ff'], ['Groq', 'groq', '#f55036'], ['Streamlit', 'streamlit', '#ff4b4b'], ['OpenCV', 'opencv', '#5cce76']], related: [['Heart_Agent_App', 'Lab report interpreter'], ['Resilient-Disaster-Management', 'Edge flood monitoring']] },
+  { label: 'Web & Data', copy: 'I build interfaces and APIs and connect them to databases. In Converter, each service gets its own data store.', skills: [['React', 'react', '#61dafb'], ['Next.js', 'nextjs', '#ffffff'], ['Node.js', 'nodejs', '#5fa04e'], ['MySQL', 'mysql', '#4479a1'], ['MongoDB', 'mongodb', '#47a248'], ['PHP', 'php', '#777bb4'], ['JavaScript', 'javascript', '#f7df1e'], ['TypeScript', 'typescript', '#3178c6'], ['HTML5', 'html5', '#e34f26'], ['CSS3', 'css3', '#1572b6'], ['Tailwind CSS', 'tailwindcss', '#38bdf8'], ['Bootstrap', 'bootstrap', '#7952b3']], related: [['converter', 'Converter microservices'], ['wichy-plantation', 'Wichy Plantation']] },
+  { label: 'Languages', copy: 'Programming languages from my coursework and development projects.', skills: [['Java', 'java', '#ed8b00'], ['Kotlin', 'kotlin', '#a97bff'], ['C', 'c', '#a8b9cc'], ['C++', 'cplusplus', '#00599c'], ['C#', 'csharp', '#a179dc']], related: [['simple_biller', 'Simple biller'], ['converter', 'Converter microservices']] },
+  { label: 'Tools & Design', copy: 'Tools I use for API testing, interface design, collaboration and deployment.', skills: [['Postman', 'postman', '#ff6c37'], ['Figma', 'figma', '#f24e1e'], ['GitHub', 'github', '#ffffff'], ['Vercel', 'vercel', '#ffffff']], related: [['myportfolio', 'AJ Live'], ['WorkZone', 'WorkZone']] },
 ];
 
 function BrandIcon({ name, icon, color }: { name: string; icon: string; color: string }) {
   const [failed, setFailed] = useState(false);
-  const monogram = icon.length <= 2;
-  const variant = icon === 'amazonwebservices' ? 'original-wordmark' : 'original';
-  return <i aria-hidden="true" className="type" style={{ color, borderColor: `${color}66` }}>{monogram || failed ? icon.slice(0, 2) : <Image unoptimized src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}/${icon}-${variant}.svg`} alt={name} width={36} height={36} onError={() => setFailed(true)} />}</i>;
+  const asset = (skillIcons as Record<string, string>)[icon];
+  const lightTile = ['amazonwebservices', 'apachekafka', 'pandas', 'bash', 'github', 'vercel'].includes(icon);
+  return <i aria-hidden="true" className={'type skill-icon' + (lightTile ? ' skill-icon-light' : '')} style={{ color, borderColor: color + '66' }}>{asset && !failed ? <Image unoptimized src={asset} alt="" width={38} height={38} onError={() => setFailed(true)} /> : <span className="skill-wordmark">{name}</span>}</i>;
 }
 
 export function SelectedStack() {
@@ -33,7 +36,7 @@ export function SelectedSkills() {
 const credentials = [
   { name: 'Linux Unhatched', issuer: 'Cisco Networking Academy', type: 'Digital badge', image: '/credentials/linux-unhatched.png', url: 'https://www.credly.com/badges/f513460e-5408-4ab2-bb13-bdaa31b90791/public_url', link: 'View on Credly' },
   { name: 'Red Hat System Administration I', issuer: 'Red Hat', type: 'Course', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redhat/redhat-original.svg' },
-  { name: 'Python for Beginners', issuer: 'University of Moratuwa', type: 'Course', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+  { name: 'Python for Beginners', issuer: 'University of Moratuwa', type: 'Course', image: skillIcons.python },
   { name: 'The Hackers’ Blueprint', issuer: 'Horizon Campus', type: 'Participation certificate' },
   { name: 'Terminaled', issuer: 'TryHackMe', type: 'Digital badge', image: '/credentials/terminaled.png', url: 'https://tryhackme.com/anjanamadhushanilankoon/badges/terminaled', link: 'View badge' },
   { name: 'Security Awareness', issuer: 'TryHackMe', type: 'Digital badge', image: '/credentials/security-awareness.png', url: 'https://tryhackme.com/anjanamadhushanilankoon/badges/security-awareness', link: 'View badge' },
