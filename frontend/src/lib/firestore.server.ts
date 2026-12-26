@@ -77,13 +77,13 @@ async function fetchDoc<T>(docPath: string, fallback: T): Promise<T> {
 export const DEFAULT_HERO: HeroData = {
   greeting: "Hello I'm",
   name: "Anjana Madhushan",
-  title: "Fullstack Developer",
+  title: "DevOps Engineer",
   description:
     "I'm a Developer, Designer, Content Creator, and Entrepreneur, passionate about technology, creativity, and digital innovation building impactful digital experiences.",
   hireLink: "#contact",
   worksLink: "#projects",
   experienceYears: "1+",
-  profileImageUrl: "/pro1_updated.png",
+  profileImageUrl: "/pro1.png",
   githubUrl: "https://github.com/",
   linkedinUrl: "#",
   facebookUrl: "#",
