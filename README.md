@@ -1,6 +1,6 @@
 # Anjana Madhushan portfolio
 
-Next.js implementation of the selected portfolio design at https://ajlive-systems-lab.dulanga-band-8424.chatgpt.site/. The original Site source (commit 44c2e6919538e957710b29de298d904af79d690e) supplies the layout, local fonts and licenses, signature, portrait cutout, particle halo, wave animation, project artwork and section copy. React components preserve that design while adding GitHub synchronization, search and full project detail pages.
+Next.js implementation of the selected portfolio design at https://ajlive-systems-lab.dulanga-band-8424.chatgpt.site/. The original Site source (commit 44c2e6919538e957710b29de298d904af79d690e) supplies the layout, local fonts and licenses, signature, portrait cutout, particle halo, wave animation and section copy. React components preserve that design while adding GitHub synchronization, search and full project detail pages.
 
 ## Run locally
 
@@ -14,9 +14,9 @@ npm run dev
 
 ## Projects update automatically
 
-The server fetches public repositories from `AnjanaMadhushanaj` and revalidates the GitHub data hourly. New public repositories appear after cache revalidation on a subsequent visit; no code change or deployment is required. Private repositories, forks, archives, and the profile README repository are excluded. Search and filters work across every returned repository.
+The server fetches public repositories from `AnjanaMadhushanaj` and revalidates the GitHub data hourly. New public repositories appear after cache revalidation on a subsequent visit; no code change or deployment is required. Private repositories, archives, the profile README repository and unselected forks are excluded. The owner-selected public CeyGreen fork is included explicitly. Search and filters work across every returned repository.
 
-Repository descriptions, primary language, topics, homepage links, stars, activity, and README content come from GitHub. Featured cards use README screenshots when available and the original selected design artwork otherwise. Detail pages also support GitHub repository preview images and an unavailable-image fallback. Full documentation supports Markdown headings, tables, lists, and code, without running README HTML.
+Repository descriptions, primary language, topics, homepage links, stars, activity, and README content come from GitHub. The featured projects are WorkZone, Health care AI and CeyGreen. Their cards and detail pages use the owner-supplied screenshots in `frontend/public/projects/`. The CeyGreen screenshot has its account username masked; the other two images are unchanged. Other projects use real README screenshots when available, with no generated artwork or GitHub social-card substitutes. Full documentation supports Markdown headings, tables, lists, and code, without running README HTML.
 
 `GITHUB_TOKEN` is an optional **server-only** environment variable for higher API limits. Never use a `NEXT_PUBLIC_` prefix for it. The public API works without a token. All requests have timeouts; an unavailable API falls back to the checked-in public snapshot, and the UI discloses saved data. An unavailable README falls back to its saved copy. To refresh the snapshot with an authenticated GitHub CLI:
 
@@ -27,9 +27,13 @@ npm run snapshot:github
 
 The snapshot contains only public repository information. The selected homepage uses the original Site content and assets through `src/components/selected/`, with scoped styles in `src/app/selected-design.css`. Its curated project captions are in `src/data/selected-projects.json`; the repository list remains dynamic. Legacy Firestore and admin source is retained, but the selected homepage does not use the legacy inline CMS editor.
 
+## Privacy
+
+The homepage omits the city/clock, campus biography details and direct email links. Project documentation is filtered on the server before rendering: author, contact and student-information sections are removed, and inline email addresses, student identifiers and Sri Lankan phone numbers are redacted. Refreshed checked-in README snapshots use the same filter. External GitHub, LinkedIn and resume links lead to their original sources; those external documents are not changed.
+
 ## Credentials
 
-The six entries are preserved from the selected Site: Linux Unhatched, Red Hat System Administration I, Python for Beginners, The Hackers’ Blueprint, Terminaled, and Security Awareness. Course, participation and digital-badge labels are preserved, with original artwork where available. These entries are copied from the owner-provided reference rather than independently verified on LinkedIn. The original selected resume and profile links are retained.
+The six entries are preserved from the selected Site: Linux Unhatched, Red Hat System Administration I, Python for Beginners, The Hackers’ Blueprint, Terminaled, and Security Awareness. Course, participation and digital-badge labels are preserved, with original artwork where available. These entries are copied from the owner-provided reference rather than independently verified on LinkedIn. The resume link and professional profile links remain. Resume labels use the regular Inter font and plain "View resume" text. The hero animation starts automatically without a play button and suspends only offscreen or in a hidden tab.
 
 ## Validation
 

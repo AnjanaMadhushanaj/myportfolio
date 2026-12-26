@@ -14,6 +14,11 @@ test('rejects executable and malformed URLs', () => {
   assert.equal(safeWebUrl('https://example.com/demo'), 'https://example.com/demo');
 });
 
+test('includes the owner-selected public CeyGreen fork without admitting private projects', () => {
+  assert.equal(publicProjects([{ ...repo, name: 'CeyGreen', fork: true }]).length, 1);
+  assert.equal(publicProjects([{ ...repo, name: 'CeyGreen', fork: true, private: true }]).length, 0);
+});
+
 test('selects actual README screenshots over badges and resolves relative paths', () => {
   assert.equal(readmeImage('![Build](https://img.shields.io/badge/passing-green)\n![Screenshot](docs/screen.png)', repo), 'https://raw.githubusercontent.com/AnjanaMadhushanaj/example/main/docs/screen.png');
   assert.equal(readmeImage('<img src="https://github.com/AnjanaMadhushanaj/example/blob/main/docs/screen.png" />', repo), 'https://raw.githubusercontent.com/AnjanaMadhushanaj/example/main/docs/screen.png');

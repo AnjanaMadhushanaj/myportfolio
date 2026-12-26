@@ -19,7 +19,8 @@ export interface Repository {
 }
 
 export function publicProjects(repos: Repository[]) {
-  return repos.filter(r => !r.private && !r.fork && !r.archived && r.name.toLowerCase() !== GITHUB_USER.toLowerCase())
+  // CeyGreen is an explicitly selected contribution, published as a public fork.
+  return repos.filter(r => !r.private && (!r.fork || r.name.toLowerCase() === 'ceygreen') && !r.archived && r.name.toLowerCase() !== GITHUB_USER.toLowerCase())
     .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at));
 }
 

@@ -46,21 +46,21 @@ export function initializePortrait(root) {
   ctx.globalAlpha=1;
  }
  resizeObserver(draw).observe(canvas);
- const mouse=matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+ const mouse=matchMedia('(hover:hover)');
  hero.addEventListener('pointermove',e=>{
-   if(!mouse.matches || hero.classList.contains("paused"))return;
+   if(!mouse.matches)return;
    const b=hero.getBoundingClientRect();
    canvas.style.translate=((e.clientX-b.left)/b.width-.5)*21+'px '+((e.clientY-b.top)/b.height-.5)*16+'px'
- });
+ },{signal});
  hero.addEventListener('pointerleave',()=>{canvas.style.translate='0px 0px'},{signal});
 })();
 // Moving field of curved signal paths. Pointer input deflects nearby paths.
 (()=>{
- const canvas=root.querySelector('#current'),ctx=canvas.getContext('2d'),hero=canvas.parentElement,control=root.querySelector('#motion');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let w,h,t=0,last=0,raf=0,visible=true,paused=reduce.matches,x=0,y=0,weight=0,hover=0;
+ const canvas=root.querySelector('#current'),ctx=canvas.getContext('2d'),hero=canvas.parentElement;
+ let w=canvas.clientWidth,h=canvas.clientHeight,t=0,last=0,raf=0,visible=true,x=0,y=0,weight=0,hover=0;
  const waves=25;
  function paint(){
+   if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return;
    ctx.clearRect(0,0,w,h);
    const compact=w<801;
    const grad=ctx.createLinearGradient(0,0,w,0);
@@ -104,18 +104,12 @@ export function initializePortrait(root) {
  }
  function sync(){
    cancelAnimationFrame(raf);
-   hero.classList.toggle('paused',paused);
-   control.classList.toggle('still',paused);
-   control.title=paused?'Play animation':'Pause animation';
-   control.setAttribute('aria-label',control.title);
-   if(!paused&&visible&&!document.hidden)raf=requestAnimationFrame(frame)
+   if(visible&&!document.hidden)raf=requestAnimationFrame(frame)
  }
- function move(e){if(paused)return;const rect=canvas.getBoundingClientRect();x=e.clientX-rect.left;y=e.clientY-rect.top;hover=1}
+ function move(e){const rect=canvas.getBoundingClientRect();x=e.clientX-rect.left;y=e.clientY-rect.top;hover=1}
  hero.addEventListener('pointermove',move,{signal});
  hero.addEventListener('pointerdown',move,{signal});
  for(const ev of ['pointerleave','pointercancel','pointerup'])hero.addEventListener(ev,()=>hover=0,{signal});
- control.onclick=()=>{paused=!paused;sync()};
- reduce.addEventListener('change',()=>{paused=reduce.matches;sync()},{signal});
  resizeObserver(()=>{
    const ratio=Math.min(devicePixelRatio,1.6);
    w=canvas.clientWidth;h=canvas.clientHeight;
