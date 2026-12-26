@@ -1,0 +1,52 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
+import { linkedinUrl, resumeUrl } from './SelectedHero';
+
+type Skill = [name: string, icon: string, color: string];
+const areas: { label: string; copy: string; skills: Skill[]; related: [string, string][] }[] = [
+  { label: 'DevOps & Cloud', copy: 'I automate builds and tests, package services in containers and deploy applications to the cloud.', skills: [['Docker', 'docker', '#2496ed'], ['GitHub Actions', 'githubactions', '#2088ff'], ['Linux', 'linux', '#fcc624'], ['AWS', 'amazonwebservices', '#ff9900'], ['Terraform', 'terraform', '#844fba'], ['Git', 'git', '#f05032']], related: [['WorkZone', 'WorkZone'], ['docker-devops-practice', 'Docker CI pipeline']] },
+  { label: 'ML & MLOps', copy: 'I work on model evaluation and serving. In CardioTrust I compare feature rankings to see when two models give different reasons for a prediction.', skills: [['Python', 'python', '#3776ab'], ['scikit-learn', 'scikitlearn', '#f7931e'], ['SHAP', 'SH', '#ff0051'], ['XGBoost', 'XG', '#2f87b8'], ['pandas', 'pandas', '#b7a3f5'], ['Streamlit', 'streamlit', '#ff4b4b']], related: [['Heart-Disease-XAI-Research', 'CardioTrust'], ['fyp-prediction-app', 'Risk prediction dashboard']] },
+  { label: 'AI Engineering', copy: 'I connect document extraction, retrieval and agent workflows to build multilingual applications.', skills: [['Python', 'python', '#3776ab'], ['CrewAI', 'Cr', '#ff5a50'], ['ChromaDB', 'Ch', '#ffcf00'], ['OCR', 'Oc', '#b8a2ff'], ['Groq', 'Gq', '#f55036'], ['Streamlit', 'streamlit', '#ff4b4b']], related: [['Heart_Agent_App', 'Lab report interpreter'], ['Resilient-Disaster-Management', 'Edge flood monitoring']] },
+  { label: 'Web & Data', copy: 'I build interfaces and APIs and connect them to databases. In Converter, each service gets its own data store.', skills: [['React', 'react', '#61dafb'], ['Next.js', 'nextjs', '#ffffff'], ['Node.js', 'nodejs', '#5fa04e'], ['MySQL', 'mysql', '#4479a1'], ['MongoDB', 'mongodb', '#47a248'], ['PHP', 'php', '#777bb4']], related: [['converter', 'Converter microservices'], ['wichy-plantation', 'Wichy Plantation']] },
+];
+
+function BrandIcon({ name, icon, color }: { name: string; icon: string; color: string }) {
+  const [failed, setFailed] = useState(false);
+  const monogram = icon.length <= 2;
+  const variant = icon === 'amazonwebservices' ? 'original-wordmark' : 'original';
+  return <i aria-hidden="true" className="type" style={{ color, borderColor: `${color}66` }}>{monogram || failed ? icon.slice(0, 2) : <Image unoptimized src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}/${icon}-${variant}.svg`} alt={name} width={36} height={36} onError={() => setFailed(true)} />}</i>;
+}
+
+export function SelectedStack() {
+  return <div className="stack"><div className="wrap stackrow" aria-label="Tools I use"><span><i aria-hidden="true">&#xe9c3;</i>Docker</span><span><i aria-hidden="true">&#xed6b;</i>GitHub Actions</span><span><i aria-hidden="true">&#xeac9;</i>Linux</span><span><i aria-hidden="true">&#xeb9c;</i>Python</span><span><i aria-hidden="true">&#xec29;</i>Streamlit</span><span><i aria-hidden="true">&#xec7d;</i>Vercel</span></div></div>;
+}
+
+export function SelectedSkills() {
+  const [active, setActive] = useState(0);
+  const area = areas[active];
+  return <section id="skills" className="wrap block"><h2>Skills<span>.</span></h2><div className="explore"><div id="areas" role="group" aria-label="Explore skills by discipline">{areas.map((item, index) => <button key={item.label} aria-pressed={active === index} onClick={() => setActive(index)}>{item.label}</button>)}</div><div id="map" aria-live="polite"><div className="skillset">{area.skills.map(([name, icon, color]) => <div key={name}><BrandIcon name={name} icon={icon} color={color} />{name}</div>)}</div><p>{area.copy}</p><div className="proof"><span>Related work</span>{area.related.map(([slug, name]) => <Link className="textlink" href={`/projects/${slug}`} key={slug}>{name}</Link>)}</div></div></div></section>;
+}
+
+const credentials = [
+  { name: 'Linux Unhatched', issuer: 'Cisco Networking Academy', type: 'Digital badge', image: '/credentials/linux-unhatched.png', url: 'https://www.credly.com/badges/f513460e-5408-4ab2-bb13-bdaa31b90791/public_url', link: 'View on Credly' },
+  { name: 'Red Hat System Administration I', issuer: 'Red Hat', type: 'Course', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redhat/redhat-original.svg' },
+  { name: 'Python for Beginners', issuer: 'University of Moratuwa', type: 'Course', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+  { name: 'The Hackers’ Blueprint', issuer: 'Horizon Campus', type: 'Participation certificate' },
+  { name: 'Terminaled', issuer: 'TryHackMe', type: 'Digital badge', image: '/credentials/terminaled.png', url: 'https://tryhackme.com/anjanamadhushanilankoon/badges/terminaled', link: 'View badge' },
+  { name: 'Security Awareness', issuer: 'TryHackMe', type: 'Digital badge', image: '/credentials/security-awareness.png', url: 'https://tryhackme.com/anjanamadhushanilankoon/badges/security-awareness', link: 'View badge' },
+];
+
+export function SelectedCertificates() {
+  return <section className="wrap block" id="certificates"><div className="sectionhead"><h2>Certificates &amp; training<span>.</span></h2><a className="textlink" href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn profile</a></div><div className="credentials">{credentials.map(item => <article key={item.name}><i aria-hidden="true" className="type">{item.image ? <Image src={item.image} width={40} height={40} alt="" unoptimized loading="lazy" /> : '</>'}</i><div><h3>{item.name}</h3><p>{item.issuer}</p></div><small>{item.type}</small>{item.url && <a className="textlink" href={item.url} target="_blank" rel="noopener noreferrer">{item.link}</a>}</article>)}</div></section>;
+}
+
+export function SelectedAbout() {
+  return <section id="about" className="wrap block about"><div><h2>About me<span>.</span></h2><div className="brand"><Image alt="" src="/selected-design/signature.png" width={500} height={500} /></div></div><div><p>I&apos;m Anjana, an IT undergraduate at Horizon Campus from Kandy, Sri Lanka. On WorkZone, my job was to make sure my teammates’ changes went through automated builds and tests.</p><p>Now I’m exploring a question that connects DevOps and machine learning. How do we decide when a model is ready to deploy?</p><p>I’m looking for an internship in DevOps, MLOps or AI engineering.</p><div className="links"><a className="button primary" href="mailto:anjanamadhushanilankoon@gmail.com">Email me</a><a className="textlink" href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a><a className="textlink" href={resumeUrl} target="_blank" rel="noopener noreferrer">View résumé</a></div></div></section>;
+}
+
+export function SelectedFooter() {
+  return <footer className="wrap"><span>Anjana Madhushan</span><Link href="/#top">Back to top</Link></footer>;
+}

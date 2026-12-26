@@ -1,0 +1,104 @@
+[
+  [
+    "WorkZone",
+    "WorkZone",
+    "DevOps",
+    "CI/CD for a student jobs platform",
+    "I set up GitHub Actions to build the frontend and test the backend. Separate workflows deploy to Vercel and Render.",
+    "GitHub Actions · Vercel · Render",
+    "tree/main/.github/workflows",
+    "Workflows"
+  ],
+  [
+    "Heart-Disease-XAI-Research",
+    "CardioTrust",
+    "ML & AI",
+    "Comparing model explanations",
+    "My research prototype checks how many of the top three SHAP features overlap when Random Forest and XGBoost explain a prediction.",
+    "Python · XGBoost · SHAP",
+    "blob/main/xai_model_engine.py",
+    "Model code"
+  ],
+  [
+    "Heart_Agent_App",
+    "Lab report interpreter",
+    "ML & AI",
+    "One report in three languages",
+    "This prototype extracts measurements, retrieves references from ChromaDB and uses AI agents to translate and review text in English, Sinhala and Tamil.",
+    "CrewAI · ChromaDB · OCR",
+    "blob/main/crew_logic.py",
+    "Agent code"
+  ],
+  [
+    "Resilient-Disaster-Management",
+    "Edge flood monitoring",
+    "DevOps",
+    "An edge-to-cloud coursework prototype for processing CCTV footage and displaying flood alerts in Sri Lanka.",
+    "The design combines local video processing with a dashboard and cloud deployment.",
+    "OpenCV · Docker · EC2"
+  ],
+  [
+    "docker-devops-practice",
+    "Docker CI pipeline",
+    "DevOps",
+    "A GitHub Actions workflow starts a client and server with Docker Compose, checks the backend and shuts down the containers.",
+    "",
+    "Docker Compose · GitHub Actions"
+  ],
+  [
+    "converter",
+    "Converter microservices",
+    "DevOps",
+    "An API gateway routes currency and temperature conversions to separate services, each with its own database.",
+    "",
+    "Docker Compose · MongoDB"
+  ],
+  [
+    "fyp-prediction-app",
+    "Risk prediction dashboard",
+    "ML & AI",
+    "An academic prototype that takes structured inputs and displays the output of a classification model.",
+    "",
+    "Streamlit · Python"
+  ],
+  [
+    "myportfolio",
+    "AJ Live",
+    "Web",
+    "My original portfolio, with a Docker setup for running the Next.js site in a container.",
+    "",
+    "Next.js · TypeScript · Docker"
+  ],
+  [
+    "wichy-plantation",
+    "Wichy Plantation",
+    "Web",
+    "A plantation website with customer, employee and admin pages, plus a comment system.",
+    "",
+    "PHP · MySQL"
+  ],
+  [
+    "travel-website",
+    "Travel website",
+    "Web",
+    "A front-end project for browsing travel destinations.",
+    "",
+    "HTML · CSS · JavaScript"
+  ],
+  [
+    "Login-Form",
+    "Login form",
+    "Web",
+    "A web development exercise in account registration and sign-in.",
+    "",
+    "PHP"
+  ],
+  [
+    "simple_biller",
+    "Simple biller",
+    "Kotlin",
+    "A collection of command-line exercises for calculating customer bills from user input.",
+    "",
+    "Kotlin"
+  ]
+]

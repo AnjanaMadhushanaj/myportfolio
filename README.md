@@ -1,6 +1,6 @@
 # Anjana Madhushan portfolio
 
-Next.js portfolio with a responsive navy/lavender design, interactive network hero, original portrait and signature, GitHub project gallery, full README detail pages, brand-color skill badges, and linked learning credentials.
+Next.js implementation of the selected portfolio design at https://ajlive-systems-lab.dulanga-band-8424.chatgpt.site/. The original Site source (commit 44c2e6919538e957710b29de298d904af79d690e) supplies the layout, local fonts and licenses, signature, portrait cutout, particle halo, wave animation, project artwork and section copy. React components preserve that design while adding GitHub synchronization, search and full project detail pages.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ npm run dev
 
 The server fetches public repositories from `AnjanaMadhushanaj` and revalidates the GitHub data hourly. New public repositories appear after cache revalidation on a subsequent visit; no code change or deployment is required. Private repositories, forks, archives, and the profile README repository are excluded. Search and filters work across every returned repository.
 
-Repository descriptions, primary language, topics, homepage links, stars, activity, and README content come from GitHub. Cards use README screenshots when available and GitHub repository preview images otherwise. Missing images have a local visual fallback. Full documentation supports Markdown headings, tables, lists, and code, without running README HTML.
+Repository descriptions, primary language, topics, homepage links, stars, activity, and README content come from GitHub. Featured cards use README screenshots when available and the original selected design artwork otherwise. Detail pages also support GitHub repository preview images and an unavailable-image fallback. Full documentation supports Markdown headings, tables, lists, and code, without running README HTML.
 
 `GITHUB_TOKEN` is an optional **server-only** environment variable for higher API limits. Never use a `NEXT_PUBLIC_` prefix for it. The public API works without a token. All requests have timeouts; an unavailable API falls back to the checked-in public snapshot, and the UI discloses saved data. An unavailable README falls back to its saved copy. To refresh the snapshot with an authenticated GitHub CLI:
 
@@ -25,11 +25,11 @@ cd frontend
 npm run snapshot:github
 ```
 
-The snapshot contains only public repository information. Skill data continues to load from the existing Firestore configuration when configured. Hero name/photo editing and the existing admin sign-in remain available; projects are managed through GitHub. New section copy and credential links live in `src/components/portfolio/PortfolioSections.tsx` and `src/data/credentials.ts`.
+The snapshot contains only public repository information. The selected homepage uses the original Site content and assets through `src/components/selected/`, with scoped styles in `src/app/selected-design.css`. Its curated project captions are in `src/data/selected-projects.json`; the repository list remains dynamic. Legacy Firestore and admin source is retained, but the selected homepage does not use the legacy inline CMS editor.
 
 ## Credentials
 
-The four linked entries come from the owner's public GitHub profile README: Linux Unhatched, Security Awareness, Terminaled, and Intro to Docker. Course and learning-badge entries are labelled as such. LinkedIn's sign-in restricted certificate list was not scraped, and the design does not assert AWS certification or invented accomplishments.
+The six entries are preserved from the selected Site: Linux Unhatched, Red Hat System Administration I, Python for Beginners, The Hackers’ Blueprint, Terminaled, and Security Awareness. Course, participation and digital-badge labels are preserved, with original artwork where available. These entries are copied from the owner-provided reference rather than independently verified on LinkedIn. The original selected resume and profile links are retained.
 
 ## Validation
 
@@ -37,7 +37,7 @@ The four linked entries come from the owner's public GitHub profile README: Linu
 cd frontend
 npm test
 npx tsc --noEmit
-npx eslint src/components/portfolio src/lib/github.ts src/lib/project-utils.ts src/app/page.tsx src/app/layout.tsx src/app/projects scripts/snapshot-github.mjs tests
+npx eslint src/components/selected src/components/portfolio src/lib/github.ts src/lib/project-utils.ts src/app/page.tsx src/app/layout.tsx src/app/projects scripts/snapshot-github.mjs tests
 npm run build
 ```
 
@@ -45,7 +45,7 @@ Existing legacy CMS files have pre-existing lint issues; the focused lint comman
 
 ## Deployment and rollback
 
-Vercel is connected to this repository with the application root set to `frontend`. Feature branch pushes create preview deployments. PR #43 targets `main`; merging the PR triggers the connected production deployment. Keep the preview separate until the visual design has been reviewed.
+Vercel is connected to this repository with the application root set to `frontend`. Feature branch pushes create preview deployments. The selected-design correction targets `main`; merging its PR triggers the connected production deployment. Review the corrected preview before merging. PR #43 contains the earlier homepage implementation and has already merged.
 
 The previous production code is preserved at commit `38e8a55ad4efa9b83e7da4a083e7c13e1537e84e`, pushed as `backup/portfolio-before-redesign-2026-12-26`.
 
