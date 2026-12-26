@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const user = 'AnjanaMadhushanaj';
-const repos = JSON.parse(execFileSync('gh', ['api', `users/${user}/repos?per_page=100&sort=pushed&type=owner`], { encoding: 'utf8' }));
+const repos = JSON.parse(execFileSync('gh', ['api', '--paginate', '--slurp', `users/${user}/repos?per_page=100&sort=pushed&type=owner`], { encoding: 'utf8' })).flat();
 const keys = ['id', 'name', 'description', 'html_url', 'homepage', 'language', 'topics', 'stargazers_count', 'forks_count', 'updated_at', 'pushed_at', 'default_branch', 'fork', 'archived', 'private'];
 const publicRepos = repos.filter(r => !r.private).map(r => Object.fromEntries(keys.map(k => [k, r[k]])));
 const readmes = {};
