@@ -100,5 +100,13 @@
     "A collection of command-line exercises for calculating customer bills from user input.",
     "",
     "Kotlin"
+  ],
+  [
+    "CeyGreen",
+    "CeyGreen",
+    "Web",
+    "Smart greenhouse management",
+    "A greenhouse platform with IoT monitoring, plant disease detection, treatment guidance and marketplace services.",
+    "IoT · AI · Microservices · Azure"
   ]
 ]

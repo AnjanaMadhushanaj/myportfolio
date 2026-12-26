@@ -47,7 +47,7 @@ export default function SelectedNav({ home = false }: { home?: boolean }) {
       <nav aria-label="Main navigation" id="menu" className={open ? 'open' : ''}>
         {sections.map(([label, id]) => <Link key={id} href={home ? `#${id}` : `/#${id}`} onClick={() => setOpen(false)} aria-current={home && active === id ? 'location' : undefined}>{label}</Link>)}
       </nav>
-      <a className="contact" href="mailto:anjanamadhushanilankoon@gmail.com"><span className="mail" aria-hidden="true" />Let&apos;s talk</a>
+      <a className="contact" href="https://www.linkedin.com/in/anjana-madhushan/" target="_blank" rel="noopener noreferrer"><span className="mail" aria-hidden="true" />Let&apos;s talk</a>
       <button ref={toggleRef} className="menu" aria-label="Toggle navigation" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}><i /><i /></button>
     </div><div className="progress" ref={progressRef} />
   </header>;
