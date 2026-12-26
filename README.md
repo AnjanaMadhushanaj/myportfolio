@@ -45,7 +45,7 @@ Existing legacy CMS files have pre-existing lint issues; the focused lint comman
 
 ## Deployment and rollback
 
-Vercel is connected to this repository with the application root set to `frontend`. Feature branch pushes create preview deployments. PR #43 targets `main`; merging the PR triggers the connected production deployment. Keep the preview separate until the visual design has been reviewed.
+Vercel is connected to this repository with the application root set to `frontend`. Feature branch pushes create preview deployments. The selected-design correction targets `main`; merging its PR triggers the connected production deployment. Review the corrected preview before merging. PR #43 contains the earlier homepage implementation and has already merged.
 
 The previous production code is preserved at commit `38e8a55ad4efa9b83e7da4a083e7c13e1537e84e`, pushed as `backup/portfolio-before-redesign-2026-12-26`.
 
