@@ -30,8 +30,6 @@ import "./globals.css";
 
 import { AdminOverlayProvider } from "@/context/AuthContext";
 import AdminBar from "@/components/ui/AdminBar";
-import Preloader from "@/components/ui/Preloader";
-import PageContentWrapper from "@/components/ui/PageContentWrapper";
 
 // ---------------------------------------------------------------------------
 // Fonts
@@ -55,7 +53,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Anjana Madhushan — Full-Stack Developer",
+    default: "Anjana Madhushan | DevOps, MLOps & AI Engineering",
     template: "%s | Anjana Madhushan",
   },
   description:
@@ -75,7 +73,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Anjana Madhushan Portfolio",
-    title: "Anjana Madhushan — Full-Stack Developer",
+    title: "Anjana Madhushan | DevOps, MLOps & AI Engineering",
     description:
       "Production-grade portfolio showcasing Full-Stack, DevOps, and MLOps expertise.",
   },
@@ -89,8 +87,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   colorScheme: "dark",
   themeColor: "#0a0514",
 };
@@ -122,11 +118,8 @@ export default function RootLayout({
          * causing zero layout impact and zero JS cost for them.
          */}
         <AdminOverlayProvider>
-          <Preloader />
           <AdminBar />
-          <PageContentWrapper>
-            {children}
-          </PageContentWrapper>
+          {children}
         </AdminOverlayProvider>
       </body>
     </html>
