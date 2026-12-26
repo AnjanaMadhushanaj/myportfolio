@@ -10,6 +10,14 @@
   overflow: clip;
 }
 .portfolio * { box-sizing: border-box; }
+.credential-artwork { width: 64px; height: 64px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 14px; color: var(--brand); background: color-mix(in srgb, var(--brand) 8%, transparent); }
+.readme table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.readme th, .readme td { border: 1px solid #ffffff16; padding: 12px; text-align: left; vertical-align: top; }
+.readme th { color: #e0d1f4; background: #bba2fc0b; }
+.readme-table { overflow-x: auto; margin-block: 24px; }
+.readme [id] { scroll-margin-top: 110px; }
+.readme blockquote { margin: 20px 0; padding-left: 18px; border-left: 2px solid #bba2fc66; color: #c9badb; }
+body:has(#admin-bar) .portfolio-header { top: 55px; }
 .portfolio a { text-decoration: none; }
 .portfolio button, .portfolio a, .portfolio input { -webkit-tap-highlight-color: transparent; }
 .portfolio button { cursor: pointer; }

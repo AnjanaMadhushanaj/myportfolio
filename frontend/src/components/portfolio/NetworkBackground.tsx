@@ -15,6 +15,7 @@ export default function NetworkBackground() {
     let width = 0;
     let height = 0;
     let visible = true;
+    let inViewport = true;
     const pointer = { x: -1000, y: -1000 };
     const nodes = Array.from({ length: window.innerWidth < 768 ? 28 : 65 }, (_, i) => ({
       x: ((i * 173 + 67) % 997) / 997, y: ((i * 131 + 97) % 991) / 991,
@@ -56,15 +57,19 @@ export default function NetworkBackground() {
       pointer.x = event.clientX - rect.left; pointer.y = event.clientY - rect.top;
     };
     const leave = () => { pointer.x = -1000; pointer.y = -1000; };
-    const visibility = () => { visible = !document.hidden; restart(); };
+    const visibility = () => { visible = inViewport && !document.hidden; restart(); };
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    const intersection = new IntersectionObserver(([entry]) => {
+      inViewport = entry.isIntersecting; visibility();
+    });
+    intersection.observe(canvas);
     window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerleave', leave);
     document.addEventListener('visibilitychange', visibility);
     media.addEventListener('change', restart);
     return () => {
-      cancelAnimationFrame(frame); observer.disconnect();
+      cancelAnimationFrame(frame); observer.disconnect(); intersection.disconnect();
       window.removeEventListener('pointermove', move);
       document.removeEventListener('pointerleave', leave);
       document.removeEventListener('visibilitychange', visibility);

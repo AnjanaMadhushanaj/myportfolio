@@ -5,7 +5,7 @@ import { AboutSection, SkillsSection, CredentialsSection, ContactSection, Portfo
 import CMSHydrator from '@/components/ui/CMSHydrator';
 import EditModal from '@/components/ui/EditModal';
 import { getHeroData, getAboutData, getServicesData, getSkillsData, getProjectsData } from '@/lib/firestore.server';
-import { getRepositories, getSnapshotReadme } from '@/lib/github';
+import { getRepositories, getReadme } from '@/lib/github';
 import { readmeImage } from '@/lib/project-utils';
 import './portfolio.css';
 
@@ -15,7 +15,7 @@ export default async function Home() {
   const [hero, about, services, skills, projects, github] = await Promise.all([
     getHeroData(), getAboutData(), getServicesData(), getSkillsData(), getProjectsData(), getRepositories(),
   ]);
-  const images = Object.fromEntries(github.repos.map(repo => [repo.name, readmeImage(getSnapshotReadme(repo.name), repo) || `https://opengraph.githubassets.com/1/AnjanaMadhushanaj/${repo.name}`]));
+  const images = Object.fromEntries(await Promise.all(github.repos.map(async repo => [repo.name, readmeImage(await getReadme(repo.name), repo) || `https://opengraph.githubassets.com/1/AnjanaMadhushanaj/${repo.name}`])));
   return <div className="portfolio">
     <CMSHydrator hero={hero} about={about} services={services} skills={skills} projects={projects} />
     <PortfolioNav />

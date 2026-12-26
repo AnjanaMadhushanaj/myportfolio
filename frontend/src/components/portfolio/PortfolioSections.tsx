@@ -1,3 +1,6 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import CredentialArtwork from './CredentialArtwork';
 import { ArrowUpRight, ArrowRight, Cloud, Code2, Cpu, GitBranch, MapPin, Terminal } from 'lucide-react';
 import type { AboutData, SkillsData } from '@/types/cms';
 import { credentials } from '@/data/credentials';
@@ -21,7 +24,7 @@ export function SkillsSection({ skills }: { skills: SkillsData }) {
   return <section id="skills" className="portfolio-section">
     <div className="section-label"><span>03 / MY TOOLKIT</span><span className="section-line" /></div>
     <div className="section-heading"><div><h2>The tools behind the work<span className="accent">.</span></h2><p>A growing stack. A constant appetite to learn.</p></div><Terminal className="section-decoration" size={33} strokeWidth={1} /></div>
-    <div className="skills-grid">{skills.categories.map((category, index) => <article key={category.id} className="skill-category"><div className="skill-category-title"><span>0{index + 1}</span><h3>{category.label}</h3></div><div className="skill-badges">{category.items.map(skill => <div key={skill.name} className="skill-brand-badge" style={{ '--brand': colors[skill.name] || '#bda2ff' } as React.CSSProperties}><img src={skill.icon} alt="" width={25} height={25} loading="lazy" /><span>{skill.name}</span></div>)}</div></article>)}</div>
+    <div className="skills-grid">{skills.categories.map((category, index) => <article key={category.id} className="skill-category"><div className="skill-category-title"><span>0{index + 1}</span><h3>{category.label}</h3></div><div className="skill-badges">{category.items.map(skill => <div key={skill.name} className="skill-brand-badge" style={{ '--brand': colors[skill.name] || '#bda2ff' } as React.CSSProperties}><Image unoptimized src={skill.icon} alt="" width={25} height={25} loading="lazy" /><span>{skill.name}</span></div>)}</div></article>)}</div>
     <div className="toolkit-footer"><GitBranch size={15} /><span>Always learning. Always adding to the toolkit.</span><span className="accent">git commit -m &quot;keep growing&quot;</span></div>
   </section>;
 }
@@ -30,7 +33,7 @@ export function CredentialsSection() {
   return <section id="credentials" className="portfolio-section">
     <div className="section-label"><span>04 / LEARNING IN PUBLIC</span><span className="section-line" /></div>
     <div className="section-heading"><div><h2>Small steps. Real progress<span className="accent">.</span></h2><p>Courses and badges along the way.</p></div><a className="text-link" href="https://www.linkedin.com/in/anjana-bandara-ilankoon-b6685a2bb/details/certifications/" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <ArrowUpRight size={16} /></a></div>
-    <div className="credentials-grid">{credentials.map(item => <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="credential-card" style={{ '--brand': item.color } as React.CSSProperties}><div className="credential-top"><img src={item.image} alt={`${item.name} badge`} width={64} height={64} loading="lazy" /><ArrowUpRight size={18} /></div><span className="credential-type">{item.type}</span><h3>{item.name}</h3><p><span className="issuer-dot" />{item.issuer}</p><div className="credential-link">View credential <ArrowRight size={13} /></div></a>)}</div>
+    <div className="credentials-grid">{credentials.map(item => <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="credential-card" style={{ '--brand': item.color } as React.CSSProperties}><div className="credential-top"><CredentialArtwork image={item.image} name={item.name} /><ArrowUpRight size={18} /></div><span className="credential-type">{item.type}</span><h3>{item.name}</h3><p><span className="issuer-dot" />{item.issuer}</p><div className="credential-link">View credential <ArrowRight size={13} /></div></a>)}</div>
   </section>;
 }
 
@@ -39,5 +42,7 @@ export function ContactSection() {
 }
 
 export function PortfolioFooter() {
-  return <footer className="portfolio-footer"><a href="/#home" className="footer-brand">AJ<span className="accent">.</span></a><p>© {new Date().getFullYear()} Anjana Madhushan</p><div><a href="https://github.com/AnjanaMadhushanaj" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} /></a><a href="https://www.linkedin.com/in/anjana-bandara-ilankoon-b6685a2bb" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href="/#home">Back to top ↑</a></div></footer>;
+  return <footer className="portfolio-footer"><Link href="/#home" className="footer-brand">AJ<span className="accent">.</span></Link><p>© {new Date().getFullYear()} Anjana Madhushan</p><div><a href="https://github.com/AnjanaMadhushanaj" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} /></a><a href="https://www.linkedin.com/in/anjana-bandara-ilankoon-b6685a2bb" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} /></a><Link href="/#home">Back to top ↑</Link></div></footer>;
 }
+
+
