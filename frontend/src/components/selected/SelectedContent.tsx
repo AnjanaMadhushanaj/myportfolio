@@ -28,10 +28,10 @@ function BrandIcon({ name, icon, color }: { name: string; icon: string; color: s
 export function SelectedStack() {
   const tools = [
     { name: 'Docker', icon: 'docker', color: '#2496ed' },
-    { name: 'GitHub Actions', icon: 'githubactions', color: '#2088ff' },
     { name: 'Linux', icon: 'linux', color: '#fcc624' },
-    { name: 'Python', icon: 'python', color: '#3776ab' },
+    { name: 'GitHub Actions', icon: 'githubactions', color: '#2088ff' },
     { name: 'Streamlit', icon: 'streamlit', color: '#ff4b4b' },
+    { name: 'Python', icon: 'python', color: '#3776ab' },
     { name: 'Vercel', icon: 'vercel', color: '#ffffff' },
   ];
   return <div className="stack"><div className="wrap stackrow" aria-label="Tools I use">{tools.map(tool => <span key={tool.icon} style={{ color: tool.color }}><Image unoptimized src={skillIcons[tool.icon as keyof typeof skillIcons]} width={34} height={34} alt="" aria-hidden="true" />{tool.name}</span>)}</div></div>;
