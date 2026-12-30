@@ -20,3 +20,10 @@ test('does not let a code heading inside a hidden attribution section end that s
   assert.doesNotMatch(result, /Private person|Internal/);
   assert.match(result, /Public design/);
 });
+
+test('omits group rosters and individual contributor biographies from project documentation', () => {
+  const source = '# WorkZone\n## Group Information\n| Role | Name | Student ID |\n| Developer | Private teammate | ABC-1234-0001 |\n## Features\nJob applications.\n## Individual Contributions\n### Another teammate\nPersonal contribution record.\n## Technologies Used\nSpring Boot.';
+  const result = publicProjectDocumentation(source);
+  assert.doesNotMatch(result, /Private teammate|Another teammate|Personal contribution record|Group Information/);
+  assert.match(result, /Job applications|Spring Boot/);
+});
