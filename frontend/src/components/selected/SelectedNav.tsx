@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { CONTACT_MAILTO } from '@/lib/contact';
 
 const sections = [['Home', 'top'], ['Projects', 'projects'], ['Skills', 'skills'], ['Certificates', 'certificates'], ['About', 'about']];
 
@@ -47,7 +48,7 @@ export default function SelectedNav({ home = false }: { home?: boolean }) {
       <nav aria-label="Main navigation" id="menu" className={open ? 'open' : ''}>
         {sections.map(([label, id]) => <Link key={id} href={home ? `#${id}` : `/#${id}`} onClick={() => setOpen(false)} aria-current={home && active === id ? 'location' : undefined}>{label}</Link>)}
       </nav>
-      <a className="contact" href="https://www.linkedin.com/in/anjana-madhushan/" target="_blank" rel="noopener noreferrer"><span className="mail" aria-hidden="true" />Let&apos;s talk</a>
+      <a className="contact" href={CONTACT_MAILTO} aria-label="Let's talk by email"><span className="mail" aria-hidden="true" />Let&apos;s talk</a>
       <button ref={toggleRef} className="menu" aria-label="Toggle navigation" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}><i /><i /></button>
     </div><div className="progress" ref={progressRef} />
   </header>;
