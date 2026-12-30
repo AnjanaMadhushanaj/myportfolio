@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import AnimatedMascot from './AnimatedMascot';
 import Link from 'next/link';
 import { useState } from 'react';
 import { linkedinUrl, resumeUrl } from './SelectedHero';
@@ -70,14 +71,7 @@ export function SelectedAbout() {
           <a className="textlink resume-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">View resume</a>
         </div>
       </div>
-      <Image
-        className="aj-mascot"
-        alt="AJ waving behind a purple laptop"
-        src="/selected-design/aj.png"
-        width={1254}
-        height={1254}
-        sizes="(max-width: 450px) 89vw, (max-width: 850px) 400px, 480px"
-      />
+      <AnimatedMascot />
     </section>
   );
 }
