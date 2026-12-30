@@ -173,6 +173,17 @@
   justify-self:center;
   width:min(100%,480px);
   height:auto;
+  overflow:visible;
+}
+.selected-design .aj-hand{transform-origin:245px 835px}
+.selected-design .aj-wave{animation:aj-wave .72s ease-in-out 2}
+@keyframes aj-wave{
+  0%,100%{transform:rotate(0)}
+  28%{transform:rotate(12deg)}
+  72%{transform:rotate(-9deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .selected-design .aj-wave{animation:none}
 }
 .selected-design .about p{font-size:1.1rem}
 @media(max-width:1020px){
