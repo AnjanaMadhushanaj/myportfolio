@@ -162,7 +162,19 @@
 .selected-design .credentials p{color:#adaabd;font-size:.95rem;margin-top:5px}
 .selected-design .credentials .textlink{justify-self:end}
 .selected-design .credentials i{width:54px;height:54px;font-size:1.7rem;border-radius:15px}
-.selected-design .about .aj-mascot{display:block;width:184px;height:auto;margin:18px 0 0 -12px}
+.selected-design .about .aj-mascot{
+  display:block;
+  box-sizing:border-box;
+  width:min(100%,340px);
+  height:auto;
+  aspect-ratio:1;
+  object-fit:contain;
+  margin:22px 0 0;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:radial-gradient(ellipse at 50% 65%,#292044,#10111b 75%);
+}
 .selected-design .about p{font-size:1.1rem}
 @media(max-width:1020px){
 .selected-design .featured{gap:12px}.selected-design .cardbody{padding:17px}.selected-design .dest a{font-size:.88rem}.selected-design .featured .meta{min-height:43px}
@@ -171,7 +183,8 @@
 @media(max-width:850px){
 .selected-design .featured{grid-template-columns:1fr;gap:24px}.selected-design .featured article{display:grid;grid-template-columns:36% 1fr}.selected-design .featured canvas{height:100%;object-fit:cover}.selected-design .featured .meta{min-height:0}
 .selected-design .catalog article{grid-template-columns:1fr auto;gap:9px}.selected-design .catalog p{grid-column:1/-1}.selected-design .catalog .source{grid-area:1/2}
-.selected-design .explore,.selected-design .about{grid-template-columns:1fr;gap:28px}.selected-design .about > div:first-child{display:flex;align-items:center;justify-content:space-between}.selected-design .about .aj-mascot{width:clamp(94px,27vw,135px);margin:0}
+.selected-design .explore,.selected-design .about{grid-template-columns:1fr;gap:28px}
+.selected-design .about .aj-mascot{width:min(100%,280px)}
 .selected-design #areas{grid-template-columns:1fr 1fr;column-gap:12px}.selected-design #areas button{padding:15px 0;font-size:1.07rem;border-bottom:1px solid var(--line)!important}
 .selected-design #areas button[aria-pressed=true]{padding-left:18px}
 .selected-design .credentials article{grid-template-columns:auto 1fr auto;gap:6px 16px}.selected-design .credentials article i{grid-row:1/3}
