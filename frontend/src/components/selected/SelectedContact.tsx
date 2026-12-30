@@ -77,7 +77,7 @@ export default function SelectedContact() {
   });
 
   return <section id="contact" className="wrap block contact-section" aria-labelledby="contact-heading">
-    <div className="contact-intro"><p className="contact-eyebrow">Have something in mind?</p><h2 id="contact-heading">Let’s build<br />something together<span>.</span></h2><p>Have an opportunity, a project idea or a question about my work? Leave a message and I’ll get back to you by email.</p><a className="textlink" href={CONTACT_MAILTO}>Email me directly <span aria-hidden="true">↗</span></a></div>
+    <div className="contact-intro"><p className="contact-eyebrow">Have something in mind?</p><h2 id="contact-heading">Let’s build<br /> something together<span>.</span></h2><p>Have an opportunity, a project idea or a question about my work? Leave a message and I’ll get back to you by email.</p><a className="textlink" href={CONTACT_MAILTO}>Email me directly <span aria-hidden="true">↗</span></a></div>
     <form className="message-form" onSubmit={submit} noValidate aria-label="Send Anjana a message" aria-busy={status === 'sending'}>
       <fieldset disabled={status === 'sending'}><legend className="contact-sr-only">Your message</legend>
         <div className="message-grid"><div><label htmlFor="message-name">Your name</label><input {...inputProps('name')} autoComplete="name" placeholder="Your name" onChange={event => change('name', event.target.value)} /></div><div><label htmlFor="message-email">Your email</label><input {...inputProps('email')} type="email" autoComplete="email" placeholder="you@example.com" onChange={event => change('email', event.target.value)} /></div></div>
