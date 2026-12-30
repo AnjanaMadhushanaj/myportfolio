@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContact, contactDraftUrl, CONTACT_EMAIL } from '../src/lib/contact.ts';
+import { validateContact, contactDraftUrl, CONTACT_EMAIL, deliverContact, contactErrorMessage } from '../src/lib/contact.ts';
 
 const valid = { name: 'Portfolio visitor', email: 'visitor@example.com', subject: 'Internship inquiry', message: 'I would like to discuss an internship opportunity.' };
 
@@ -24,4 +24,20 @@ test('email fallback always addresses the owner and encodes visitor content', ()
   assert.equal(url.searchParams.get('subject'), 'Hello & next steps?');
   assert.match(url.searchParams.get('body'), /Second line & details/);
   assert.equal(url.searchParams.has('bcc'), false);
+});
+
+test('delivery maps the existing EmailJS template fields and fixes the recipient', async () => {
+  let parameters;
+  await deliverContact(valid, async input => { parameters = input; return { status: 200 }; });
+  assert.equal(parameters.to_email, CONTACT_EMAIL);
+  assert.equal(parameters.reply_to, valid.email);
+  assert.equal(parameters.message, valid.message);
+  assert.equal(parameters.from_name, valid.name);
+});
+
+test('delivery failures never produce success or expose provider details', async () => {
+  await assert.rejects(deliverContact(valid, async () => ({ status: 503 })));
+  await assert.rejects(deliverContact(valid, async () => { throw new Error('Provider failure'); }));
+  assert.match(contactErrorMessage({ status: 429 }), /wait/);
+  assert.doesNotMatch(contactErrorMessage({ text: 'private provider detail' }), /private provider detail/);
 });

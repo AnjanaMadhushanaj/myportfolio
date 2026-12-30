@@ -24,3 +24,24 @@ export function validateContact(input: unknown): Validation {
 export function contactDraftUrl(message: ContactMessage) {
   return `${CONTACT_MAILTO}?subject=${encodeURIComponent(message.subject || 'Portfolio inquiry')}&body=${encodeURIComponent(`Name: ${message.name}\nReply to: ${message.email}\n\n${message.message}`)}`;
 }
+
+type EmailSender = (parameters: Record<string, string>) => Promise<{ status: number }>;
+
+export async function deliverContact(message: ContactMessage, send: EmailSender) {
+  const result = await send({
+    to_email: CONTACT_EMAIL,
+    to_name: 'Anjana Madhushan',
+    from_name: message.name,
+    from_email: message.email,
+    reply_to: message.email,
+    subject: message.subject,
+    message: message.message,
+  });
+  if (result.status < 200 || result.status >= 300) throw new Error('Message was not accepted.');
+}
+
+export function contactErrorMessage(error: unknown) {
+  const status = error && typeof error === 'object' && 'status' in error ? error.status : undefined;
+  if (status === 429) return 'Please wait a moment before sending another message. Your draft is still here.';
+  return 'Your message could not be sent. Please try again or open it in your email app below. Your draft is still here.';
+}
