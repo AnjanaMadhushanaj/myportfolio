@@ -38,5 +38,18 @@
   "github": "/skills/github.svg",
   "vercel": "/skills/vercel.svg",
   "crewai": "/skills/crewai.svg",
-  "groq": "/skills/groq.svg"
+  "groq": "/skills/groq.svg",
+  "spring": "/skills/spring.svg",
+  "postgresql": "/skills/postgresql.svg",
+  "redis": "/skills/redis.svg",
+  "firebase": "/skills/firebase.svg",
+  "express": "/skills/express.svg",
+  "laravel": "/skills/laravel.svg",
+  "maven": "/skills/maven.svg",
+  "junit": "/skills/junit.svg",
+  "vitejs": "/skills/vitejs.svg",
+  "windows11": "/skills/windows11.svg",
+  "nginx": "/skills/nginx.svg",
+  "plotly": "/skills/plotly.svg",
+  "seaborn": "/skills/seaborn.svg"
 }

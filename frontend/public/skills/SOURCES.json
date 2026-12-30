@@ -202,6 +202,71 @@
       "url": "https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/groq.svg",
       "source": "Lobe Icons",
       "color": "#F55036"
+    },
+    {
+      "id": "spring",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/spring/spring-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "postgresql",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/postgresql/postgresql-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "redis",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/redis/redis-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "firebase",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/firebase/firebase-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "express",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/express/express-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "laravel",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/laravel/laravel-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "maven",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/maven/maven-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "junit",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/junit/junit-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "vitejs",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/vitejs/vitejs-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "windows11",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/windows11/windows11-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "nginx",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nginx/nginx-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "plotly",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/plotly/plotly-original.svg",
+      "source": "Devicon"
+    },
+    {
+      "id": "seaborn",
+      "url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/seaborn/seaborn-original.svg",
+      "source": "Devicon"
     }
   ]
 }

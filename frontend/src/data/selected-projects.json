@@ -34,8 +34,8 @@
     "Edge flood monitoring",
     "DevOps",
     "An edge-to-cloud coursework prototype for processing CCTV footage and displaying flood alerts in Sri Lanka.",
-    "The design combines local video processing with a dashboard and cloud deployment.",
-    "OpenCV · Docker · EC2"
+    "A milestone-stage prototype combining local video processing with an Express API and Next.js dashboard.",
+    "OpenCV · YOLOv8 · Next.js"
   ],
   [
     "docker-devops-practice",
@@ -49,9 +49,9 @@
     "converter",
     "Converter microservices",
     "DevOps",
-    "An API gateway routes currency and temperature conversions to separate services, each with its own database.",
+    "Spring Cloud Gateway routes currency and temperature requests to separate Spring Boot services, each with its own MongoDB store.",
     "",
-    "Docker Compose · MongoDB"
+    "Spring Boot · Spring Cloud · MongoDB · Docker"
   ],
   [
     "fyp-prediction-app",
@@ -106,7 +106,9 @@
     "CeyGreen",
     "Web",
     "Smart greenhouse management",
-    "A greenhouse platform with IoT monitoring, plant disease detection, treatment guidance and marketplace services.",
-    "IoT · AI · Microservices · Azure"
+    "A team greenhouse platform with Spring Boot microservices, a React interface, IoT telemetry, plant disease inference and a marketplace.",
+    "Spring Boot · React · Kafka · Azure",
+    "tree/main/backend",
+    "Service code"
   ]
 ]

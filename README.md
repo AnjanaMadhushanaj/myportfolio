@@ -33,7 +33,7 @@ The homepage omits the city/clock, campus biography details and direct email lin
 
 ## Credentials
 
-The six entries are preserved from the selected Site: Linux Unhatched, Red Hat System Administration I, Python for Beginners, The Hackers’ Blueprint, Terminaled, and Security Awareness. Course, participation and digital-badge labels are preserved, with original artwork where available. These entries are copied from the owner-provided reference rather than independently verified on LinkedIn. The resume link and professional profile links remain. Resume labels use the regular Inter font and plain "View resume" text. The hero animation starts automatically without a play button and suspends only offscreen or in a hidden tab.
+The original six entries are preserved from the selected Site: Linux Unhatched, Red Hat System Administration I, Python for Beginners, The Hackers’ Blueprint, Terminaled, and Security Awareness. Course, participation and digital-badge labels are preserved, with original artwork where available. These entries are copied from the owner-provided reference rather than independently verified on LinkedIn. The resume link and professional profile links remain. Resume labels use the regular Inter font and plain "View resume" text. The hero animation starts automatically without a play button and suspends only offscreen or in a hidden tab.
 
 ## Validation
 
@@ -59,4 +59,8 @@ No database migration is required. Existing Firestore data is retained. Changing
 
 ## Skill badges
 
-The six skill categories contain 44 distinct tools/languages. Logos are served from local SVG files under frontend/public/skills, with pinned upstream revisions, source URLs and licenses. The icon manifest is frontend/src/data/skill-icons.json. AWS uses the current Devicon amazonwebservices-original.svg asset; no icon URL is constructed from a guessed filename. SHAP, XGBoost, ChromaDB and OCR use readable full-name badges. Additional technologies come from the existing public profile and portfolio project stacks.
+Seven skill categories cover project technologies, programming languages, tools and security foundations. Logos are served from local SVG files under frontend/public/skills, with pinned upstream revisions, source URLs and licenses. The icon manifest is frontend/src/data/skill-icons.json. AWS uses the current Devicon amazonwebservices-original.svg asset; no icon URL is constructed from a guessed filename. SHAP, XGBoost, ChromaDB and OCR use readable full-name badges. Additional technologies come from the existing public profile and portfolio project stacks.
+
+## Profile evidence review
+
+The latest source review adds Spring Boot and Spring Cloud, missing databases/frameworks, project build/test tools, six detailed project overviews and a dated TryHackMe record of 35 completed rooms. Three more current TryHackMe profile badges join the existing credentials. Room completions are labeled as labs. The review and access limits are documented in [docs/PROFILE_SOURCES.md](docs/PROFILE_SOURCES.md). LinkedIn requires sign-in; no unseen certificates were invented. Curated content is a dated snapshot, while the existing public GitHub project synchronization remains automatic.
