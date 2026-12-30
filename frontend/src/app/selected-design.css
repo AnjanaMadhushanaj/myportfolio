@@ -254,6 +254,33 @@
 .selected-design .learning-record summary { color:var(--accent); cursor:pointer; padding-block:10px; }
 .selected-design .learning-record ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:0 25px; margin-top:15px; }
 .selected-design .learning-record li a { display:block; padding-block:12px; border-bottom:1px solid var(--line); font-size:.9rem; }
+.selected-design .contact-section { display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(30px,6vw,90px); border-top:1px solid var(--line); }
+.selected-design .contact-intro h2 { font-size:clamp(2rem,4vw,3.5rem); line-height:1.15; margin:18px 0 24px; }
+.selected-design .contact-intro > p:not(.contact-eyebrow) { max-width:42ch; margin-bottom:25px; color:var(--muted); line-height:1.8; }
+.selected-design .contact-eyebrow { color:var(--accent); font-size:.9rem; }
+.selected-design .message-form { background:linear-gradient(145deg,#19152699,#0f101a); border:1px solid var(--line); border-radius:24px; padding:clamp(20px,3vw,36px); min-width:0; }
+.selected-design .message-form fieldset { border:0; padding:0; margin:0; min-width:0; }
+.selected-design .message-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.selected-design .message-grid > div { min-width:0; }
+.selected-design .message-form label { display:block; font-size:.9rem; color:#e1daee; margin-bottom:9px; }
+.selected-design .message-form input,.selected-design .message-form textarea { display:block; width:100%; min-width:0; box-sizing:border-box; color:#f1edf8; border:1px solid #ffffff24; border-radius:12px; padding:13px 14px; font:inherit; font-size:.95rem; background:#090a1366; margin-bottom:20px; transition:border-color .2s,box-shadow .2s; }
+.selected-design .message-form textarea { resize:vertical; min-height:150px; max-height:600px; }
+.selected-design .message-form input::placeholder,.selected-design .message-form textarea::placeholder { color:#8e879f; }
+.selected-design .message-form input:focus-visible,.selected-design .message-form textarea:focus-visible,.selected-design .message-form button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-color:var(--accent); }
+.selected-design .message-form [aria-invalid=true] { border-color:#ffb3b3; }
+.selected-design .message-caption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; color:var(--muted); margin:-5px 0 24px; font-size:.85rem; }
+.selected-design .message-form button { border:0; cursor:pointer; font:inherit; font-weight:600; }
+.selected-design .message-form fieldset:disabled { opacity:.7; }
+.selected-design .message-form fieldset:disabled button { cursor:wait; }
+.selected-design .contact-feedback { font-size:.92rem; line-height:1.6; margin-top:18px; }
+.selected-design .contact-feedback:empty { display:none; }
+.selected-design .contact-feedback.error { color:#ffbcbc; }
+.selected-design .contact-feedback.success { color:#9ce5bc; }
+.selected-design .contact-fallback { display:inline-block; margin-top:15px; font-size:.9rem; }
+.selected-design .contact-honeypot { display:none; }
+.selected-design .contact-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+@media(max-width:850px) { .selected-design .contact-section { grid-template-columns:1fr; gap:28px; }.selected-design .contact-intro h2 br { display:none; } }
+@media(max-width:480px) { .selected-design .message-grid { grid-template-columns:1fr; gap:0; }.selected-design .message-form button { width:100%; justify-content:center; } }
 body:has(#admin-bar) .selected-design header { top:40px; }
 @media(max-width:850px) and (min-width:621px) { .selected-design .featured > article > a { height:100%; }.selected-design .selected-cover { height:100%; }.selected-design .selected-cover canvas { height:100%; object-fit:cover; } }
 @media(max-width:620px) { .selected-design .project-controls { gap:0; }.selected-design .selected-search { margin-bottom:24px; width:100%; }.selected-design .selected-detail { padding-top:110px; }.selected-design .selected-detail h1 { font-size:2.8rem; }.selected-design .credentials i img { width:32px; height:32px; } }
