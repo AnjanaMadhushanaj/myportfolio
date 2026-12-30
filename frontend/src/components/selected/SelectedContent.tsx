@@ -58,7 +58,28 @@ export function SelectedCertificates() {
 }
 
 export function SelectedAbout() {
-  return <section id="about" className="wrap block about"><div><h2>About me<span>.</span></h2><Image className="aj-mascot" alt="AJ waving behind a purple laptop" src="/selected-design/aj.png" width={1254} height={1254} /></div><div><p>I build web applications, deployment pipelines and AI tools. My work connects development, cloud infrastructure and machine learning.</p><p>Now I’m exploring a question that connects DevOps and machine learning. How do we decide when a model is ready to deploy?</p><p>I’m looking for an internship in DevOps, MLOps or AI engineering.</p><div className="links"><a className="textlink" href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a><a className="textlink resume-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">View resume</a></div></div></section>;
+  return (
+    <section id="about" className="wrap block about">
+      <div>
+        <h2>About me<span>.</span></h2>
+        <p>I build web applications, deployment pipelines and AI tools. My work connects development, cloud infrastructure and machine learning.</p>
+        <p>Now I’m exploring a question that connects DevOps and machine learning. How do we decide when a model is ready to deploy?</p>
+        <p>I’m looking for an internship in DevOps, MLOps or AI engineering.</p>
+        <div className="links">
+          <a className="textlink" href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a className="textlink resume-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">View resume</a>
+        </div>
+      </div>
+      <Image
+        className="aj-mascot"
+        alt="AJ waving behind a purple laptop"
+        src="/selected-design/aj.png"
+        width={1254}
+        height={1254}
+        sizes="(max-width: 450px) 89vw, (max-width: 850px) 400px, 480px"
+      />
+    </section>
+  );
 }
 
 export function SelectedFooter() {
