@@ -1,6 +1,7 @@
 import SelectedNav from '@/components/selected/SelectedNav';
 import SelectedHero from '@/components/selected/SelectedHero';
 import SelectedProjects from '@/components/selected/SelectedProjects';
+import SelectedContact from '@/components/selected/SelectedContact';
 import { SelectedStack, SelectedSkills, SelectedCertificates, SelectedAbout, SelectedFooter } from '@/components/selected/SelectedContent';
 import { getRepositories, getReadme } from '@/lib/github';
 import { readmeImage } from '@/lib/project-utils';
@@ -22,6 +23,7 @@ export default async function Home() {
       <SelectedSkills />
       <SelectedCertificates />
       <SelectedAbout />
+      <SelectedContact />
     </main>
     <SelectedFooter />
   </div>;
