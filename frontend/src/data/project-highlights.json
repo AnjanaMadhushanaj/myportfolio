@@ -1,0 +1,63 @@
+{
+  "CeyGreen": {
+    "context": "Public fork of a team greenhouse platform. The stack below describes the repository architecture; it does not imply sole authorship.",
+    "stack": ["Java", "Spring Boot", "Spring Cloud Gateway", "React", "TypeScript", "PostgreSQL", "MongoDB", "Redis", "Firebase", "Kafka", "ONNX Runtime", "Docker", "Azure", "Grafana"],
+    "highlights": [
+      "Spring Boot services cover users, disease diagnosis, sensor telemetry, treatments, marketplace orders, community discussions, analytics and notifications.",
+      "Spring Cloud Gateway routes requests; PostgreSQL and MongoDB serve different services, Redis supports gateway controls and Firebase stores telemetry.",
+      "Kafka connects domain events to analytics and notifications. Plant disease inference uses ONNX Runtime inside the Java diagnosis service.",
+      "Maven, JUnit and Testcontainers appear in the service build and test setup. GitHub Actions defines container publishing and Azure deployment workflows; Grafana dashboards support monitoring."
+    ],
+    "sources": [["Service manifests", "tree/main/backend"], ["CI and deployment workflows", "tree/main/.github/workflows"], ["Monitoring dashboards", "tree/main/grafana"]]
+  },
+  "converter": {
+    "context": "A Java microservices project with an Express frontend proxy.",
+    "stack": ["Java", "Spring Boot", "Spring Cloud Gateway", "MongoDB", "Express.js", "Maven", "Docker Compose"],
+    "highlights": [
+      "Spring Cloud Gateway routes traffic to separate currency and temperature conversion services.",
+      "Both conversion backends use Spring Boot Web and Spring Data MongoDB. The frontend package uses Express and HTTP proxy middleware.",
+      "Docker Compose organizes the services and databases for local development."
+    ],
+    "sources": [["Gateway manifest", "blob/main/apigateway/pom.xml"], ["Currency service manifest", "blob/main/currencyconverter/backend/pom.xml"], ["Frontend dependencies", "blob/main/frontend/package.json"]]
+  },
+  "WorkZone": {
+    "context": "Team MERN job platform. My documented role is DevOps engineering.",
+    "stack": ["React", "Express.js", "Node.js", "MongoDB", "Tailwind CSS", "Docker", "Nginx", "GitHub Actions", "Vercel", "Render"],
+    "highlights": [
+      "The platform connects students with companies through account, job-posting and application workflows.",
+      "My documented contributions cover repository setup, GitHub Actions CI/CD, shell automation, deployment configuration and integration support.",
+      "The repository includes container builds and Docker Compose alongside Vercel and Render deployment workflows."
+    ],
+    "sources": [["Project and contribution record", "blob/main/README.md"], ["CI/CD workflows", "tree/main/.github/workflows"], ["Frontend dependencies", "blob/main/frontend/package.json"]]
+  },
+  "Heart_Agent_App": {
+    "context": "An educational lab-report interpretation prototype with non-diagnostic guidance.",
+    "stack": ["Python", "CrewAI", "LangChain", "ChromaDB", "Groq", "Streamlit", "OCR", "ReportLab"],
+    "highlights": [
+      "A sequential multi-agent workflow extracts measurements, retrieves reference material, translates guidance and reviews the output.",
+      "The interface accepts PDF, text and image reports and supports English, Sinhala and Tamil guidance with PDF export.",
+      "ChromaDB provides retrieval storage; CrewAI coordinates agents and the dependency manifest includes LangChain integrations. This is a learning prototype, not a validated diagnostic system."
+    ],
+    "sources": [["Agent workflow", "blob/main/crew_logic.py"], ["Dependency manifest", "blob/main/requirements.txt"], ["Architecture and limitations", "blob/main/README.md"]]
+  },
+  "Heart-Disease-XAI-Research": {
+    "context": "CardioTrust is an academic research prototype for comparing model explanations.",
+    "stack": ["Python", "scikit-learn", "Random Forest", "XGBoost", "SHAP", "pandas", "Matplotlib", "Streamlit"],
+    "highlights": [
+      "Random Forest and XGBoost make predictions from a shared heart-disease feature schema.",
+      "SHAP explanations are compared through overlap between each model's three most influential features.",
+      "A Streamlit dashboard presents predictions, explanation plots and feature-overlap scores. The score measures explanation agreement rather than clinical certainty."
+    ],
+    "sources": [["Model and explanation engine", "blob/main/xai_model_engine.py"], ["Dependency manifest", "blob/main/requirements.txt"]]
+  },
+  "Resilient-Disaster-Management": {
+    "context": "A milestone-stage edge-to-cloud disaster monitoring coursework prototype.",
+    "stack": ["Python", "OpenCV", "YOLOv8", "NumPy", "Express.js", "Next.js", "Mapbox"],
+    "highlights": [
+      "The repository proposes local CCTV processing connected to a web dashboard for flood monitoring.",
+      "Its dependency files include OpenCV and Ultralytics for image processing, Express for the API and Next.js with Mapbox for the dashboard.",
+      "Offline alerts and the wider resilient architecture are project goals; the README explicitly identifies the implementation as a milestone prototype."
+    ],
+    "sources": [["Project scope", "blob/main/README.md"], ["Vision dependencies", "blob/main/requirements.txt"], ["Dashboard dependencies", "blob/main/dashboard/package.json"]]
+  }
+}

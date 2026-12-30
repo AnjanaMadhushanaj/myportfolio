@@ -8,7 +8,7 @@ export function publicProjectDocumentation(markdown) {
     const heading = /^(#{1,6})\s+(.+)/.exec(line);
     if (!fenced && heading) {
       if (hiddenLevel && heading[1].length <= hiddenLevel) hiddenLevel = 0;
-      if (/\bauthors?\b|\bcontributors?\b|student (?:information|details)|team members?|contact(?: information| details)?|acknowledg|personal (?:information|details)/i.test(heading[2])) hiddenLevel = heading[1].length;
+      if (/\bauthors?\b|\bcontributors?\b|student (?:information|details)|team members?|group information|individual contributions|contact(?: information| details)?|acknowledg|personal (?:information|details)/i.test(heading[2])) hiddenLevel = heading[1].length;
     }
     if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
     if (hiddenLevel) continue;
