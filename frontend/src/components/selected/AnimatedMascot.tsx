@@ -15,7 +15,6 @@ export default function AnimatedMascot() {
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
-    let waved = false;
     let frame = 0;
     let x = 0;
     let y = 0;
@@ -52,14 +51,8 @@ export default function AnimatedMascot() {
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.intersectionRatio >= 0.25;
-      if (!visible) {
-        reset();
-        return;
-      }
-      if (!waved) {
-        waved = true;
-        hand.current?.classList.add('aj-wave');
-      }
+      hand.current?.classList.toggle('aj-wave', visible);
+      if (!visible) reset();
     }, { threshold: 0.25 });
 
     observer.observe(element);

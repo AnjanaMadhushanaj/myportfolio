@@ -179,7 +179,7 @@
 .selected-design .aj-wave{
   --aj-wave-out:12deg;
   --aj-wave-in:-9deg;
-  animation:aj-wave .72s ease-in-out .18s 2;
+  animation:aj-wave 1.15s ease-in-out infinite;
 }
 @keyframes aj-wave{
   0%,100%{transform:rotate(0)}
