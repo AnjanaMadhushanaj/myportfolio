@@ -45,8 +45,9 @@ export function SelectedSkills() {
 }
 
 const credentials = [
-  { name: 'Linux Unhatched', issuer: 'Cisco Networking Academy', type: 'Digital badge', image: '/credentials/linux-unhatched.png', url: 'https://www.credly.com/badges/f513460e-5408-4ab2-bb13-bdaa31b90791/public_url', link: 'View on Credly' },
-  { name: 'Red Hat System Administration I', issuer: 'Red Hat', type: 'Course', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redhat/redhat-original.svg' },
+  { name: 'Linux Unhatched', issuer: 'Cisco Networking Academy', type: 'Digital badge', image: '/credentials/linux-unhatched.png', url: 'https://www.credly.com/badges/f513460e-5408-4ab2-bb13-bdaa31b90791/public_url', link: 'Verify on Credly' },
+  { name: 'Red Hat System Administration I (RH124)', issuer: 'Red Hat', type: 'Course attendance', image: '/credentials/red-hat.svg' },
+  { name: 'Red Hat OpenShift Administration I: Operating a Production Cluster (DO180)', issuer: 'Red Hat', type: 'Course attendance', image: '/credentials/red-hat.svg' },
   { name: 'Python for Beginners', issuer: 'University of Moratuwa', type: 'Course', image: skillIcons.python },
   { name: 'The Hackers’ Blueprint', issuer: 'Horizon Campus', type: 'Participation certificate' },
   { name: 'Terminaled', issuer: 'TryHackMe', type: 'Digital badge', image: '/credentials/terminaled.png', url: 'https://tryhackme.com/anjanamadhushanilankoon/badges/terminaled', link: 'View badge' },
