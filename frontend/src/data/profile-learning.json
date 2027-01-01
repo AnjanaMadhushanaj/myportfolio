@@ -2,9 +2,7 @@
   "profile": "https://tryhackme.com/p/anjanamadhushanilankoon",
   "checkedLabel": "26 Dec 2026",
   "badges": [
-    { "name": "cat linux.txt", "image": "https://assets.tryhackme.com/img/badges/linux.png" },
-    { "name": "3 Day Streak", "image": "https://assets.tryhackme.com/img/badges/streak3.png" },
-    { "name": "Bronze League", "image": "https://assets.tryhackme.com/img/badges/league-bronze.png" }
+    { "name": "cat linux.txt", "image": "https://assets.tryhackme.com/img/badges/linux.png" }
   ],
   "rooms": [
     { "name": "Google Dorking", "slug": "googledorking" },
