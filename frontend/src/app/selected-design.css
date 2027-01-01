@@ -175,15 +175,19 @@
   height:auto;
   overflow:visible;
 }
-.selected-design .aj-hand{transform-origin:245px 835px}
-.selected-design .aj-wave{animation:aj-wave .72s ease-in-out 2}
+.selected-design .aj-hand{transform-box:view-box;transform-origin:245px 835px}
+.selected-design .aj-wave{
+  --aj-wave-out:12deg;
+  --aj-wave-in:-9deg;
+  animation:aj-wave .72s ease-in-out .18s 2;
+}
 @keyframes aj-wave{
   0%,100%{transform:rotate(0)}
-  28%{transform:rotate(12deg)}
-  72%{transform:rotate(-9deg)}
+  28%{transform:rotate(var(--aj-wave-out))}
+  72%{transform:rotate(var(--aj-wave-in))}
 }
 @media(prefers-reduced-motion:reduce){
-  .selected-design .aj-wave{animation:none}
+  .selected-design .aj-wave{--aj-wave-out:7deg;--aj-wave-in:-5deg}
 }
 .selected-design .about p{font-size:1.1rem}
 @media(max-width:1020px){

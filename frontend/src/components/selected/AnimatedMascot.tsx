@@ -14,7 +14,6 @@ export default function AnimatedMascot() {
     if (!element) return;
 
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const mouse = matchMedia('(any-hover: hover) and (any-pointer: fine)');
     let visible = false;
     let waved = false;
     let frame = 0;
@@ -27,8 +26,9 @@ export default function AnimatedMascot() {
       frame = 0;
       x += (targetX - x) * 0.17;
       y += (targetY - y) * 0.17;
-      head.current?.setAttribute('transform', `translate(${x * 8} ${y * 5}) rotate(${x * 3.4},650,782)`);
-      eyes.current?.setAttribute('transform', `translate(${x * 7} ${y * 4})`);
+      const motion = reducedMotion.matches ? 0.6 : 1;
+      head.current?.setAttribute('transform', `translate(${x * 10 * motion} ${y * 6 * motion}) rotate(${x * 4.5 * motion},650,782)`);
+      eyes.current?.setAttribute('transform', `translate(${x * 15 * motion} ${y * 9 * motion})`);
       if (Math.abs(targetX - x) + Math.abs(targetY - y) > 0.01) schedule();
     }
 
@@ -43,7 +43,7 @@ export default function AnimatedMascot() {
     }
 
     function follow(event: PointerEvent) {
-      if (!element || !visible || reducedMotion.matches || !mouse.matches || event.pointerType !== 'mouse') return;
+      if (!element || !visible || event.pointerType !== 'mouse') return;
       const bounds = element.getBoundingClientRect();
       targetX = Math.max(-1, Math.min(1, (event.clientX - bounds.left - bounds.width * 0.52) / 240));
       targetY = Math.max(-1, Math.min(1, (event.clientY - bounds.top - bounds.height * 0.35) / 190));
@@ -56,7 +56,7 @@ export default function AnimatedMascot() {
         reset();
         return;
       }
-      if (!waved && !reducedMotion.matches) {
+      if (!waved) {
         waved = true;
         hand.current?.classList.add('aj-wave');
       }
