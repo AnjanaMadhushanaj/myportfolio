@@ -18,17 +18,35 @@ export default function AnimatedMascot() {
     let frame = 0;
     let x = 0;
     let y = 0;
+    let headX = 0;
+    let headY = 0;
     let targetX = 0;
     let targetY = 0;
+    let previousTime = 0;
 
-    function update() {
+    function update(time: number) {
       frame = 0;
-      x += (targetX - x) * 0.17;
-      y += (targetY - y) * 0.17;
+      const elapsed = previousTime ? Math.min(time - previousTime, 40) : 16;
+      previousTime = time;
+      const eyeEase = 1 - Math.exp(-elapsed / 65);
+      const headEase = 1 - Math.exp(-elapsed / 150);
+      x += (targetX - x) * eyeEase;
+      y += (targetY - y) * eyeEase;
+      headX += (targetX - headX) * headEase;
+      headY += (targetY - headY) * headEase;
       const motion = reducedMotion.matches ? 0.6 : 1;
-      head.current?.setAttribute('transform', `translate(${x * 10 * motion} ${y * 6 * motion}) rotate(${x * 4.5 * motion},650,782)`);
-      eyes.current?.setAttribute('transform', `translate(${x * 15 * motion} ${y * 9 * motion})`);
-      if (Math.abs(targetX - x) + Math.abs(targetY - y) > 0.01) schedule();
+      head.current?.setAttribute('transform', `translate(${headX * 7 * motion} ${headY * 5 * motion}) rotate(${headX * 3.5 * motion},650,782)`);
+      eyes.current?.setAttribute('transform', `translate(${x * 13 * motion} ${y * 6 * motion})`);
+      const error = Math.hypot(targetX - x, targetY - y, targetX - headX, targetY - headY);
+      if (error > 0.005) {
+        schedule();
+      } else {
+        previousTime = 0;
+        if (targetX === 0 && targetY === 0) {
+          head.current?.removeAttribute('transform');
+          eyes.current?.removeAttribute('transform');
+        }
+      }
     }
 
     function schedule() {
@@ -44,8 +62,12 @@ export default function AnimatedMascot() {
     function follow(event: PointerEvent) {
       if (!element || !visible || event.pointerType !== 'mouse') return;
       const bounds = element.getBoundingClientRect();
-      targetX = Math.max(-1, Math.min(1, (event.clientX - bounds.left - bounds.width * 0.52) / 240));
-      targetY = Math.max(-1, Math.min(1, (event.clientY - bounds.top - bounds.height * 0.35) / 190));
+      const dx = (event.clientX - bounds.left - bounds.width * 0.52) / (bounds.width * 0.48);
+      const dy = (event.clientY - bounds.top - bounds.height * 0.35) / (bounds.height * 0.44);
+      const distance = Math.hypot(dx, dy);
+      const scale = Math.max(0, 1 - 0.06 / Math.max(distance, 0.06)) / Math.max(1, distance);
+      targetX = dx * scale;
+      targetY = dy * scale;
       schedule();
     }
 
@@ -84,13 +106,13 @@ export default function AnimatedMascot() {
         <clipPath id={`${id}-hand`}>
           <path d="M0 520 H306 L379 635 L373 750 L343 805 L333 837 L174 885 L0 852Z" />
         </clipPath>
-        <radialGradient id={`${id}-eye-fade`}>
-          <stop offset="0.68" stopColor="white" />
+        <radialGradient id={`${id}-eye-fade`} fy="55%">
+          <stop offset="0.62" stopColor="white" />
           <stop offset="1" stopColor="white" stopOpacity="0" />
         </radialGradient>
         <mask id={`${id}-eye-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
-          <ellipse cx="540" cy="442" rx="62" ry="27" fill={`url(#${id}-eye-fade)`} />
-          <ellipse cx="752" cy="432" rx="66" ry="29" fill={`url(#${id}-eye-fade)`} />
+          <ellipse cx="540" cy="442" rx="52" ry="19" fill={`url(#${id}-eye-fade)`} />
+          <ellipse cx="752" cy="432" rx="52" ry="20" fill={`url(#${id}-eye-fade)`} />
         </mask>
       </defs>
       <use href={`#${id}-art`} clipPath={`url(#${id}-body)`} />
